@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.html
+# Set the PRIVATE config path after uploading (path only; no secrets here).
+# SetEnv RAFAEL_TASKS_CONFIG /home/CPANEL_USER/private/rafael-tasks-config.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "same-origin"
+Header always set X-Frame-Options "DENY"
+<FilesMatch "^(index.html|sw.js)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
