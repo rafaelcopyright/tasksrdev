@@ -2,6 +2,8 @@
 
 ## Rafael.tasks — instalação cPanel
 
+O deploy automático de pushes na branch `main` está documentado em [docs/DEPLOY.md](docs/DEPLOY.md).
+
 A versão pessoal com API PHP, MySQL e Google Agenda tem instruções em [docs/CPANEL.md](docs/CPANEL.md). Gere o pacote estático com `npm run build:cpanel`; o resultado fica em `dist-cpanel/`. Essa hospedagem não precisa executar Node.js.
 
 O schema autorizado para o MySQL externo está em `deploy/schema.sql`. Configure credenciais somente no servidor, fora de todas as pastas públicas, seguindo o guia. Dados privados e edição exigem conexão; o PWA mantém apenas o shell público em cache.
