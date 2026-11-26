@@ -43,19 +43,47 @@ try {
   await mkdir("reports/browser", { recursive: true });
   await page.goto(baseURL);
   await page.getByLabel("E-mail", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Instalar aplicativo", exact: true }).click();
+  await page.getByRole("dialog", { name: "Instalar Rafael.tasks" }).waitFor();
+  await page.getByRole("button", { name: "Entendi", exact: true }).click();
+  await page.evaluate(() => {
+    const event = new Event("beforeinstallprompt", { cancelable: true });
+    Object.assign(event, {
+      prompt: async () => {
+        window.installPromptCalled = true;
+      },
+      userChoice: Promise.resolve({ outcome: "accepted" }),
+    });
+    window.dispatchEvent(event);
+  });
+  await page.getByRole("button", { name: "Instalar aplicativo", exact: true }).click();
+  assert.equal(
+    await page.evaluate(() => window.installPromptCalled),
+    true,
+    "Native install prompt delegated",
+  );
   await page.screenshot({ path: "reports/browser/login-desktop.png", fullPage: true });
   await page.getByLabel("E-mail", { exact: true }).fill("fixture@example.test");
   await page.getByLabel("Senha", { exact: true }).fill("fixture-only");
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.getByRole("button", { name: "Nova tarefa", exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.getByLabel("Título da tarefa").fill("Tarefa de verificação");
+  await page
+    .getByLabel("Novo item: Critérios de aceite", { exact: true })
+    .fill("Critério adicionado pelo botão");
+  await page.getByRole("button", { name: "Adicionar", exact: true }).click();
+  await page.getByText("Critério adicionado pelo botão", { exact: true }).waitFor();
+  await page.screenshot({ path: "reports/browser/checklist-mobile.png" });
   assert.equal(
     await page.getByRole("checkbox", { name: /Enviar para minha agenda/ }).isChecked(),
     true,
   );
   await page.getByRole("button", { name: "Salvar", exact: true }).click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
+  assert.deepEqual(tasks[0].acceptance, [{ text: "Critério adicionado pelo botão", done: false }]);
   await page.getByRole("button", { name: "Tarefa de verificação", exact: true }).waitFor();
+  await page.setViewportSize({ width: 1366, height: 900 });
   await page.reload();
   await page.getByRole("button", { name: "Tarefa de verificação", exact: true }).waitFor();
   await page.screenshot({ path: "reports/browser/app-desktop.png", fullPage: true });
@@ -86,6 +114,11 @@ try {
   if (process.env.VERIFY_PWA === "1") {
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
+    const manifest = await page.request.get(`${baseURL}/manifest.php`);
+    assert.match(manifest.headers()["content-type"], /application\/manifest\+json/);
+    const devtools = await context.newCDPSession(page);
+    const installability = await devtools.send("Page.getInstallabilityErrors");
+    assert.deepEqual(installability.installabilityErrors, [], "PWA installability");
     const cached = await page.evaluate(async () => {
       const names = await caches.keys();
       const urls = [];
@@ -123,11 +156,13 @@ try {
           "create",
           "reload",
           "calendar-default",
+          "checklist-add-button-mobile",
+          "install-fallback-and-native-prompt",
           "mobile-overflow-all-views",
           "save-conflict-keeps-form",
           "runtime-errors",
         ],
-        screenshots: 4,
+        screenshots: 5,
       },
       null,
       2,

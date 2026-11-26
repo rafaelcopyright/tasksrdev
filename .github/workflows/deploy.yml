@@ -44,6 +44,7 @@ jobs:
         run: |
           php -l public/api/index.php
           php -l public/api/calendar.php
+          php -l public/manifest.php
           php scripts/test-calendar.php
 
       - name: Gerar build para cPanel

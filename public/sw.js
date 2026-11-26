@@ -1,6 +1,6 @@
 // Only the public application shell is cached. API responses and task data are never cached.
 const CACHE = "rafael-shell-v1";
-const PRECACHE = ["/", "/icon-192.png", "/manifest.webmanifest"];
+const PRECACHE = ["/", "/icon-192.png", "/icon-512.png", "/manifest.php"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
 });
@@ -14,7 +14,8 @@ self.addEventListener("activate", (event) => {
             .filter((key) => key.startsWith("rafael-shell-") && key !== CACHE)
             .map((key) => caches.delete(key)),
         ),
-      ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 self.addEventListener("fetch", (event) => {

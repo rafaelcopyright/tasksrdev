@@ -15,7 +15,7 @@ await writeFile(
     .replace("rafael-shell-v1", `rafael-shell-${version}`)
     .replace(
       /const PRECACHE = \[[\s\S]*?\];/,
-      `const PRECACHE = ${JSON.stringify(["/", "/icon-192.png", "/manifest.webmanifest", ...assets])};`,
+      `const PRECACHE = ${JSON.stringify(["/", "/icon-192.png", "/icon-512.png", "/manifest.php", ...assets])};`,
     ),
 );
 console.log("Pacote cPanel pronto em dist-cpanel.");

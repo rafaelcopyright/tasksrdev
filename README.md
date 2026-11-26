@@ -76,6 +76,8 @@ O pacote público fica em `dist-cpanel/`. Para publicação manual, envie o cont
 
 O aplicativo pode ser instalado no celular pelo navegador quando publicado em HTTPS. Apenas a estrutura pública da interface fica em cache; acessar e editar tarefas exige conexão.
 
+Use o botão **Instalar aplicativo**, disponível também antes do login. Quando o navegador não oferece o aviso automático, o botão mostra as instruções para adicionar à tela inicial. Nos checklists, use **Adicionar** para incluir critérios pelo toque; Enter continua disponível como atalho.
+
 O envio à agenda vem ativado por padrão e pode ser desativado por tarefa. Tarefas com data e sem horário geram eventos de dia inteiro. A integração aceita apenas o e-mail pessoal configurado. Alterações feitas diretamente no Google Agenda não atualizam as tarefas.
 
 Para configurar OAuth, instalar no celular e conferir a sincronização do calendário pessoal no Samsung Calendar, siga [docs/CPANEL.md](docs/CPANEL.md).

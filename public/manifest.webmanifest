@@ -1,5 +1,9 @@
 {
   "name": "Rafael.tasks",
+  "id": "/",
+  "lang": "pt-BR",
+  "description": "Organize suas tarefas com Kanban, calendário e próximos dias.",
+  "prefer_related_applications": false,
   "short_name": "Tarefas",
   "start_url": "/",
   "scope": "/",

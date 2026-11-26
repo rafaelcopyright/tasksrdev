@@ -92,18 +92,25 @@ function ChecklistField({
           </button>
         </label>
       ))}
-      <input
-        className={field}
-        placeholder="Novo item e Enter"
-        value={item}
-        onChange={(e) => setItem(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            add();
-          }
-        }}
-      />
+      <div className="flex items-center gap-2">
+        <input
+          className={`${field} min-w-0 flex-1`}
+          aria-label={`Novo item: ${label}`}
+          placeholder="Novo item"
+          enterKeyHint="done"
+          value={item}
+          onChange={(e) => setItem(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              add();
+            }
+          }}
+        />
+        <Button type="button" variant="outline" disabled={!item.trim()} onClick={add}>
+          Adicionar
+        </Button>
+      </div>
     </div>
   );
 }
